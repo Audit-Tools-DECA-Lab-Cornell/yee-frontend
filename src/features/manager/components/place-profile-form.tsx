@@ -563,7 +563,7 @@ export function PlaceProfileForm({
 							</span>
 						</Button>
 					</DropdownMenuTrigger>
-					<DropdownMenuContent align="start" className="w-[28rem] rounded-md p-2">
+					<DropdownMenuContent align="start" className="w-md rounded-md p-2">
 						<DropdownMenuLabel>Type of Place</DropdownMenuLabel>
 						<DropdownMenuSeparator />
 						{PLACE_TYPE_OPTIONS.map(option => (
@@ -648,7 +648,7 @@ export function PlaceProfileForm({
 							</span>
 						</Button>
 					</DropdownMenuTrigger>
-					<DropdownMenuContent align="start" className="w-[28rem] rounded-md p-2">
+					<DropdownMenuContent align="start" className="w-md rounded-md p-2">
 						<DropdownMenuLabel>Auditor Population Type (check all that apply)</DropdownMenuLabel>
 						<DropdownMenuSeparator />
 						{AUDITOR_POPULATION_OPTIONS.map(option => (

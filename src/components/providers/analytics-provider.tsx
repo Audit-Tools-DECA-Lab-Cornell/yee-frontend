@@ -6,7 +6,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import * as React from "react";
 
 import { useAuth } from "@/features/auth/components/auth-provider";
-import { POSTHOG_HOST, POSTHOG_KEY, isPostHogEnabled } from "@/lib/analytics/config";
+import { POSTHOG_KEY, isPostHogEnabled } from "@/lib/analytics/config";
 
 /**
  * App-wide product analytics + error-monitoring wiring.
