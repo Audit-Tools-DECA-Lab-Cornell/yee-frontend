@@ -85,7 +85,7 @@ function AnalyticsIdentitySync() {
 				});
 				lastIdentifiedId.current = user.id;
 			}
-			Sentry.setUser({ id: user.id, email: user.email });
+			Sentry.setUser({ id: user.id });
 		} else if (lastIdentifiedId.current !== null) {
 			// Only reset after we had identified someone (a real logout), never on
 			// the initial anonymous render.
@@ -104,7 +104,7 @@ function SentryUserSync() {
 
 	React.useEffect(() => {
 		const user = session?.user ?? null;
-		Sentry.setUser(user ? { id: user.id, email: user.email } : null);
+		Sentry.setUser(user ? { id: user.id } : null);
 	}, [session]);
 
 	return null;

@@ -1,7 +1,7 @@
 {
 	"mcpServers": {
 		"Sentry": {
-			"url": "https://mcp.sentry.dev/mcp/audit-tools-deca-lab/yee-frontend"
+			"url": "https://mcp.sentry.dev/mcp/deca-lab-cornell/yee-frontend"
 		}
 	}
 }

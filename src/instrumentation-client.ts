@@ -1,34 +1,28 @@
-// This file configures the initialization of Sentry on the client.
-// The added config here will be used whenever a users loads a page in their browser.
-// https://docs.sentry.io/platforms/javascript/guides/nextjs/
-
+// Sentry browser SDK initialisation (Next.js App Router instrumentation-client).
+// A no-op when NEXT_PUBLIC_SENTRY_DSN is unset - safe for key-less builds.
 import * as Sentry from "@sentry/nextjs";
 
 Sentry.init({
-	dsn: "https://0d5f6fb2b74bff4e6eaf2499b93e6b72@o4511706866581504.ingest.us.sentry.io/4511706871103488",
-
-	// Add optional integrations for additional features
+	dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
 	integrations: [Sentry.replayIntegration()],
-
-	// Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
-	tracesSampleRate: 1,
-	// Enable logs to be sent to Sentry
-	enableLogs: true,
-
-	// Define how likely Replay events are sampled.
-	// This sets the sample rate to be 10%. You may want this to be 100% while
-	// in development and sample at a lower rate in production
-	replaysSessionSampleRate: 0.1,
-
-	// Define how likely Replay events are sampled when an error occurs.
-	replaysOnErrorSampleRate: 1.0,
-
+	// Capture a sample of performance traces. Full sampling in dev; light in prod.
+	tracesSampleRate: process.env.NODE_ENV === "development" ? 1.0 : 0.2,
+	// Session replay is handled by PostHog; keep Sentry replay off to avoid
+	// double-recording.
+	replaysSessionSampleRate: 0,
+	replaysOnErrorSampleRate: 0,
 	dataCollection: {
-		// To disable sending user data and HTTP bodies, uncomment the lines below. For more info visit:
-		// https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/options/#dataCollection
-		// userInfo: false,
-		// httpBodies: [],
+		userInfo: false,
+		graphQL: { document: false, variables: false },
+		genAI: { inputs: false, outputs: false },
+		databaseQueryData: false,
+		queues: false,
+		httpBodies: [],
+		httpHeaders: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] },
+		cookies: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] },
+		urlQueryParams: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] }
 	}
 });
 
+// Instruments App Router client-side navigations for tracing (Next 16).
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
